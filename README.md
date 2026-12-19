@@ -44,13 +44,11 @@
 Change these default credentials after installation.
 
 ### Issues (all flavors):
-- Back camera has no autofocus (fixed focus)
-- Camera images are processed in software (libcamera software ISP), so pictures are grainy in low light
-- The front camera can still show flicker bands under room lights at the smaller resolutions (640x480, 1280x720, 1632x1224); the default full-resolution mode is not affected
+- Rear autofocus requires the optional Pipa lens driver. Without it, the camera uses fixed focus.
+- Pipa Camera uses V4L2 for full-resolution photos. Snapshot and browsers use the processed Pipa Front and Pipa Rear PipeWire streams.
 
 ### Tips and Tricks:
 - Run ```widevine-installer``` to install the Widevinde CDM for Firefox and Chromium based browsers, works for system packages only. **(The widevine CDM module is not altered in any way, nor is it preinstalled or distributed by me)**
-- Camera flicker avoidance works out of the box for 50 Hz mains (e.g. Europe, India). **Only if** your mains frequency is 60 Hz (e.g. USA), copy ```/usr/share/libcamera/ipa/simple/hi846.yaml``` and ```ov13b10.yaml``` to ```/etc/libcamera/ipa/simple/``` and change ```flickerPeriod: 10000``` to ```flickerPeriod: 8333``` in the copies
 - Visit [Pipa Linux Wiki](https://rr1111.github.io/pipa-linux-wiki) for more & general Info
 - KDE Flavors: 
 	- Apply the screen rotation to plasmalogin in Settings -> Login Screen -> Apply Plasma Settings...
